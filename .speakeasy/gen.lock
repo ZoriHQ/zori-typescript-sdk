@@ -5,8 +5,10 @@ management:
   docVersion: "1.0"
   speakeasyVersion: 1.658.1
   generationVersion: 2.755.6
-  releaseVersion: 0.0.1
-  configChecksum: 1028d88c2e03816899c4fd6d7d7a9e5e
+  releaseVersion: 0.0.2
+  configChecksum: 43ae9a84077eb8990d632d6eeb03a29f
+  repoURL: https://github.com/ZoriHQ/zori-typescript-sdk.git
+  installationURL: https://github.com/ZoriHQ/zori-typescript-sdk
 features:
   typescript:
     additionalDependencies: 0.1.0
