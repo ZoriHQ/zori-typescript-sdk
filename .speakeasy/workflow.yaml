@@ -11,6 +11,9 @@ targets:
     zori-hq:
         target: typescript
         source: ZoriHQ-OAS
+        publish:
+            npm:
+                token: $npm_token
         codeSamples:
             registry:
                 location: registry.speakeasyapi.dev/zorihq/dev/zori-hq-oas-typescript-code-samples

@@ -1,7 +1,7 @@
 {
   "name": "zorihq",
-  "version": "0.0.2",
-  "author": "Speakeasy",
+  "version": "0.16.0",
+  "author": "ZoriHQ",
   "type": "module",
   "tshy": {
     "sourceDialects": [
