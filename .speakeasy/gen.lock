@@ -1,0 +1,886 @@
+lockVersion: 2.0.0
+id: 3e6f156e-6c61-4cc3-9460-d1658fc330cb
+management:
+  docChecksum: cc43c07c6faf3dbf9b4ae1bed0dacb88
+  docVersion: "1.0"
+  speakeasyVersion: 1.658.1
+  generationVersion: 2.755.6
+  releaseVersion: 0.0.1
+  configChecksum: 1028d88c2e03816899c4fd6d7d7a9e5e
+features:
+  typescript:
+    additionalDependencies: 0.1.0
+    constsAndDefaults: 0.1.12
+    core: 3.26.7
+    defaultEnabledRetries: 0.1.0
+    devContainers: 2.90.1
+    enumUnions: 0.1.0
+    envVarSecurityUsage: 0.1.2
+    globalSecurity: 2.82.14
+    globalSecurityCallbacks: 0.1.0
+    globalSecurityFlattening: 0.1.0
+    globalServerURLs: 2.83.0
+    methodArguments: 0.1.2
+    responseFormat: 0.2.3
+    retries: 2.83.0
+    sdkHooks: 0.3.0
+generatedFiles:
+  - .devcontainer/README.md
+  - .devcontainer/devcontainer.json
+  - .devcontainer/setup.sh
+  - .gitattributes
+  - .npmignore
+  - FUNCTIONS.md
+  - RUNTIMES.md
+  - USAGE.md
+  - docs/lib/utils/retryconfig.md
+  - docs/models/modelsproject.md
+  - docs/models/operations/deleteapiv1paymentprovidersidrequest.md
+  - docs/models/operations/deleteapiv1projectsidrequest.md
+  - docs/models/operations/getapiv1analyticseventsfilteroptionsrequest.md
+  - docs/models/operations/getapiv1analyticseventsfilteroptionstimerange.md
+  - docs/models/operations/getapiv1analyticseventsrecentrequest.md
+  - docs/models/operations/getapiv1analyticseventsrecenttimerange.md
+  - docs/models/operations/getapiv1analyticsretentionchurnraterequest.md
+  - docs/models/operations/getapiv1analyticsretentionchurnratetimerange.md
+  - docs/models/operations/getapiv1analyticsretentioncohortsrequest.md
+  - docs/models/operations/getapiv1analyticsretentioncohortstimerange.md
+  - docs/models/operations/getapiv1analyticstilesbounceraterequest.md
+  - docs/models/operations/getapiv1analyticstilesbounceratetimerange.md
+  - docs/models/operations/getapiv1analyticstilesdaurequest.md
+  - docs/models/operations/getapiv1analyticstilesdautimerange.md
+  - docs/models/operations/getapiv1analyticstilesmaurequest.md
+  - docs/models/operations/getapiv1analyticstilesmautimerange.md
+  - docs/models/operations/getapiv1analyticstilespagespersessionrequest.md
+  - docs/models/operations/getapiv1analyticstilespagespersessiontimerange.md
+  - docs/models/operations/getapiv1analyticstilesreturnraterequest.md
+  - docs/models/operations/getapiv1analyticstilesreturnratetimerange.md
+  - docs/models/operations/getapiv1analyticstilessessiondurationrequest.md
+  - docs/models/operations/getapiv1analyticstilessessiondurationtimerange.md
+  - docs/models/operations/getapiv1analyticstilestimebetweenvisitsrequest.md
+  - docs/models/operations/getapiv1analyticstilestimebetweenvisitstimerange.md
+  - docs/models/operations/getapiv1analyticstilestrafficbycountryrequest.md
+  - docs/models/operations/getapiv1analyticstilestrafficbycountrytimerange.md
+  - docs/models/operations/getapiv1analyticstilestrafficbyrefererrequest.md
+  - docs/models/operations/getapiv1analyticstilestrafficbyreferertimerange.md
+  - docs/models/operations/getapiv1analyticstilestrafficbyutmrequest.md
+  - docs/models/operations/getapiv1analyticstilestrafficbyutmtimerange.md
+  - docs/models/operations/getapiv1analyticstilesuniquesessionsrequest.md
+  - docs/models/operations/getapiv1analyticstilesuniquesessionstimerange.md
+  - docs/models/operations/getapiv1analyticstilesuniquevisitorsrequest.md
+  - docs/models/operations/getapiv1analyticstilesuniquevisitorstimerange.md
+  - docs/models/operations/getapiv1analyticstileswaurequest.md
+  - docs/models/operations/getapiv1analyticstileswautimerange.md
+  - docs/models/operations/getapiv1analyticstimelinerequest.md
+  - docs/models/operations/getapiv1analyticstimelinetimerange.md
+  - docs/models/operations/getapiv1analyticsvisitorsdevicerequest.md
+  - docs/models/operations/getapiv1analyticsvisitorsdevicetimerange.md
+  - docs/models/operations/getapiv1analyticsvisitorsprofilerequest.md
+  - docs/models/operations/getapiv1analyticsvisitorstoprequest.md
+  - docs/models/operations/getapiv1analyticsvisitorstoptimerange.md
+  - docs/models/operations/getapiv1paymentprovidersidrequest.md
+  - docs/models/operations/getapiv1paymentprovidersinstructionsrequest.md
+  - docs/models/operations/getapiv1paymentprovidersrequest.md
+  - docs/models/operations/getapiv1paymentprovidersstripeappcallbackrequest.md
+  - docs/models/operations/getapiv1projectsidrequest.md
+  - docs/models/operations/getapiv1revenueattributionoriginrequest.md
+  - docs/models/operations/getapiv1revenueattributionorigintimerange.md
+  - docs/models/operations/getapiv1revenueattributionutmrequest.md
+  - docs/models/operations/getapiv1revenueattributionutmtimerange.md
+  - docs/models/operations/getapiv1revenueconversionmetricsrequest.md
+  - docs/models/operations/getapiv1revenueconversionmetricstimerange.md
+  - docs/models/operations/getapiv1revenuecustomersprofilerequest.md
+  - docs/models/operations/getapiv1revenuecustomerstoprequest.md
+  - docs/models/operations/getapiv1revenuecustomerstoptimerange.md
+  - docs/models/operations/getapiv1revenuedashboardrequest.md
+  - docs/models/operations/getapiv1revenuedashboardtimerange.md
+  - docs/models/operations/getapiv1revenuetimelinerequest.md
+  - docs/models/operations/getapiv1revenuetimelinetimerange.md
+  - docs/models/operations/providertype.md
+  - docs/models/operations/putapiv1paymentprovidersidrequest.md
+  - docs/models/operations/putapiv1projectsidrequest.md
+  - docs/models/security.md
+  - docs/models/serviceslistprojectsresponse.md
+  - docs/models/servicesprojectresponse.md
+  - docs/models/tilesbouncerateresponse.md
+  - docs/models/tilescardprecision.md
+  - docs/models/tilescountrytrafficsourcedata.md
+  - docs/models/tilescountrytrafficsourceresponse.md
+  - docs/models/tilesdauresponse.md
+  - docs/models/tilesmauresponse.md
+  - docs/models/tilespagespersessionresponse.md
+  - docs/models/tilesreferertrafficsourcedata.md
+  - docs/models/tilesreferertrafficsourceresponse.md
+  - docs/models/tilesreturnrateresponse.md
+  - docs/models/tilessessiondurationresponse.md
+  - docs/models/tilestimebetweenvisitsresponse.md
+  - docs/models/tilestimelinetiledata.md
+  - docs/models/tilestimelinetileresponse.md
+  - docs/models/tilesuniquesessionsresponse.md
+  - docs/models/tilesuniquevisitorsresponse.md
+  - docs/models/tilesutmtrafficsourcedata.md
+  - docs/models/tilesutmtrafficsourceresponse.md
+  - docs/models/tileswauresponse.md
+  - docs/models/typesattributionbyoriginresponse.md
+  - docs/models/typesattributionbyutmresponse.md
+  - docs/models/typeschurnrateresponse.md
+  - docs/models/typescohortanalysisresponse.md
+  - docs/models/typescohortdata.md
+  - docs/models/typescohortrevenuemetricsrequest.md
+  - docs/models/typescohortrevenuemetricsresponse.md
+  - docs/models/typesconversionmetricsresponse.md
+  - docs/models/typescreatepaymentproviderrequest.md
+  - docs/models/typescreatepaymentproviderrequestprovidertype.md
+  - docs/models/typescreateprojectrequest.md
+  - docs/models/typescustomerprofileresponse.md
+  - docs/models/typesdashboardresponse.md
+  - docs/models/typeseventfilteroptionsresponse.md
+  - docs/models/typeseventsovertimedatapoint.md
+  - docs/models/typeslistpaymentprovidersresponse.md
+  - docs/models/typesloginrequest.md
+  - docs/models/typesloginresponse.md
+  - docs/models/typesmanualidentifyrequest.md
+  - docs/models/typesmanualidentifyresponse.md
+  - docs/models/typesoriginattributiondatapoint.md
+  - docs/models/typespayment.md
+  - docs/models/typespaymentproviderresponse.md
+  - docs/models/typespaymentproviderresponseprovidertype.md
+  - docs/models/typesproviderfield.md
+  - docs/models/typesproviderinstructionsresponse.md
+  - docs/models/typesproviderinstructionsresponseprovidertype.md
+  - docs/models/typesrecentevent.md
+  - docs/models/typesrecenteventsresponse.md
+  - docs/models/typesrevenueovertimedatapoint.md
+  - docs/models/typesstripeconnectcallbackresponse.md
+  - docs/models/typestimelinedatapoint.md
+  - docs/models/typestimelineresponse.md
+  - docs/models/typestimerange.md
+  - docs/models/typestopcustomer.md
+  - docs/models/typestopcustomersresponse.md
+  - docs/models/typestopvisitor.md
+  - docs/models/typestopvisitorsresponse.md
+  - docs/models/typesupdatepaymentproviderrequest.md
+  - docs/models/typesupdateprojectrequest.md
+  - docs/models/typesutmattributiondatapoint.md
+  - docs/models/typesvisitordatapoint.md
+  - docs/models/typesvisitorevent.md
+  - docs/models/typesvisitorprofileresponse.md
+  - docs/models/typesvisitorsbydeviceresponse.md
+  - docs/sdks/analytics/README.md
+  - docs/sdks/authentication/README.md
+  - docs/sdks/paymentproviders/README.md
+  - docs/sdks/projects/README.md
+  - docs/sdks/revenue/README.md
+  - eslint.config.mjs
+  - examples/.env.template
+  - examples/README.md
+  - examples/analyticsGetApiV1AnalyticsEventsFilterOptions.example.ts
+  - examples/package.json
+  - jsr.json
+  - package.json
+  - src/core.ts
+  - src/funcs/analyticsGetApiV1AnalyticsEventsFilterOptions.ts
+  - src/funcs/analyticsGetApiV1AnalyticsEventsRecent.ts
+  - src/funcs/analyticsGetApiV1AnalyticsRetentionChurnRate.ts
+  - src/funcs/analyticsGetApiV1AnalyticsRetentionCohorts.ts
+  - src/funcs/analyticsGetApiV1AnalyticsTilesBounceRate.ts
+  - src/funcs/analyticsGetApiV1AnalyticsTilesDau.ts
+  - src/funcs/analyticsGetApiV1AnalyticsTilesMau.ts
+  - src/funcs/analyticsGetApiV1AnalyticsTilesPagesPerSession.ts
+  - src/funcs/analyticsGetApiV1AnalyticsTilesReturnRate.ts
+  - src/funcs/analyticsGetApiV1AnalyticsTilesSessionDuration.ts
+  - src/funcs/analyticsGetApiV1AnalyticsTilesTimeBetweenVisits.ts
+  - src/funcs/analyticsGetApiV1AnalyticsTilesTrafficByCountry.ts
+  - src/funcs/analyticsGetApiV1AnalyticsTilesTrafficByReferer.ts
+  - src/funcs/analyticsGetApiV1AnalyticsTilesTrafficByUtm.ts
+  - src/funcs/analyticsGetApiV1AnalyticsTilesUniqueSessions.ts
+  - src/funcs/analyticsGetApiV1AnalyticsTilesUniqueVisitors.ts
+  - src/funcs/analyticsGetApiV1AnalyticsTilesWau.ts
+  - src/funcs/analyticsGetApiV1AnalyticsTimeline.ts
+  - src/funcs/analyticsGetApiV1AnalyticsVisitorsDevice.ts
+  - src/funcs/analyticsGetApiV1AnalyticsVisitorsProfile.ts
+  - src/funcs/analyticsGetApiV1AnalyticsVisitorsTop.ts
+  - src/funcs/analyticsPostApiV1AnalyticsVisitorsIdentify.ts
+  - src/funcs/authenticationPostApiV1AuthLogin.ts
+  - src/funcs/paymentProvidersDeleteApiV1PaymentProvidersId.ts
+  - src/funcs/paymentProvidersGetApiV1PaymentProviders.ts
+  - src/funcs/paymentProvidersGetApiV1PaymentProvidersId.ts
+  - src/funcs/paymentProvidersGetApiV1PaymentProvidersInstructions.ts
+  - src/funcs/paymentProvidersGetApiV1PaymentProvidersStripeAppCallback.ts
+  - src/funcs/paymentProvidersPostApiV1PaymentProviders.ts
+  - src/funcs/paymentProvidersPutApiV1PaymentProvidersId.ts
+  - src/funcs/projectsDeleteApiV1ProjectsId.ts
+  - src/funcs/projectsGetApiV1ProjectsId.ts
+  - src/funcs/projectsGetApiV1ProjectsList.ts
+  - src/funcs/projectsPostApiV1Projects.ts
+  - src/funcs/projectsPutApiV1ProjectsId.ts
+  - src/funcs/revenueGetApiV1RevenueAttributionOrigin.ts
+  - src/funcs/revenueGetApiV1RevenueAttributionUtm.ts
+  - src/funcs/revenueGetApiV1RevenueConversionMetrics.ts
+  - src/funcs/revenueGetApiV1RevenueCustomersProfile.ts
+  - src/funcs/revenueGetApiV1RevenueCustomersTop.ts
+  - src/funcs/revenueGetApiV1RevenueDashboard.ts
+  - src/funcs/revenueGetApiV1RevenueTimeline.ts
+  - src/funcs/revenuePostApiV1RevenueCohortMetrics.ts
+  - src/hooks/hooks.ts
+  - src/hooks/index.ts
+  - src/hooks/types.ts
+  - src/index.ts
+  - src/lib/base64.ts
+  - src/lib/config.ts
+  - src/lib/dlv.ts
+  - src/lib/encodings.ts
+  - src/lib/env.ts
+  - src/lib/files.ts
+  - src/lib/http.ts
+  - src/lib/is-plain-object.ts
+  - src/lib/logger.ts
+  - src/lib/matchers.ts
+  - src/lib/primitives.ts
+  - src/lib/retries.ts
+  - src/lib/schemas.ts
+  - src/lib/sdks.ts
+  - src/lib/security.ts
+  - src/lib/url.ts
+  - src/models/errors/httpclienterrors.ts
+  - src/models/errors/index.ts
+  - src/models/errors/responsevalidationerror.ts
+  - src/models/errors/sdkvalidationerror.ts
+  - src/models/errors/zorihqdefaulterror.ts
+  - src/models/errors/zorihqerror.ts
+  - src/models/index.ts
+  - src/models/modelsproject.ts
+  - src/models/operations/deleteapiv1paymentprovidersid.ts
+  - src/models/operations/deleteapiv1projectsid.ts
+  - src/models/operations/getapiv1analyticseventsfilteroptions.ts
+  - src/models/operations/getapiv1analyticseventsrecent.ts
+  - src/models/operations/getapiv1analyticsretentionchurnrate.ts
+  - src/models/operations/getapiv1analyticsretentioncohorts.ts
+  - src/models/operations/getapiv1analyticstilesbouncerate.ts
+  - src/models/operations/getapiv1analyticstilesdau.ts
+  - src/models/operations/getapiv1analyticstilesmau.ts
+  - src/models/operations/getapiv1analyticstilespagespersession.ts
+  - src/models/operations/getapiv1analyticstilesreturnrate.ts
+  - src/models/operations/getapiv1analyticstilessessionduration.ts
+  - src/models/operations/getapiv1analyticstilestimebetweenvisits.ts
+  - src/models/operations/getapiv1analyticstilestrafficbycountry.ts
+  - src/models/operations/getapiv1analyticstilestrafficbyreferer.ts
+  - src/models/operations/getapiv1analyticstilestrafficbyutm.ts
+  - src/models/operations/getapiv1analyticstilesuniquesessions.ts
+  - src/models/operations/getapiv1analyticstilesuniquevisitors.ts
+  - src/models/operations/getapiv1analyticstileswau.ts
+  - src/models/operations/getapiv1analyticstimeline.ts
+  - src/models/operations/getapiv1analyticsvisitorsdevice.ts
+  - src/models/operations/getapiv1analyticsvisitorsprofile.ts
+  - src/models/operations/getapiv1analyticsvisitorstop.ts
+  - src/models/operations/getapiv1paymentproviders.ts
+  - src/models/operations/getapiv1paymentprovidersid.ts
+  - src/models/operations/getapiv1paymentprovidersinstructions.ts
+  - src/models/operations/getapiv1paymentprovidersstripeappcallback.ts
+  - src/models/operations/getapiv1projectsid.ts
+  - src/models/operations/getapiv1revenueattributionorigin.ts
+  - src/models/operations/getapiv1revenueattributionutm.ts
+  - src/models/operations/getapiv1revenueconversionmetrics.ts
+  - src/models/operations/getapiv1revenuecustomersprofile.ts
+  - src/models/operations/getapiv1revenuecustomerstop.ts
+  - src/models/operations/getapiv1revenuedashboard.ts
+  - src/models/operations/getapiv1revenuetimeline.ts
+  - src/models/operations/index.ts
+  - src/models/operations/putapiv1paymentprovidersid.ts
+  - src/models/operations/putapiv1projectsid.ts
+  - src/models/security.ts
+  - src/models/serviceslistprojectsresponse.ts
+  - src/models/servicesprojectresponse.ts
+  - src/models/tilesbouncerateresponse.ts
+  - src/models/tilescardprecision.ts
+  - src/models/tilescountrytrafficsourcedata.ts
+  - src/models/tilescountrytrafficsourceresponse.ts
+  - src/models/tilesdauresponse.ts
+  - src/models/tilesmauresponse.ts
+  - src/models/tilespagespersessionresponse.ts
+  - src/models/tilesreferertrafficsourcedata.ts
+  - src/models/tilesreferertrafficsourceresponse.ts
+  - src/models/tilesreturnrateresponse.ts
+  - src/models/tilessessiondurationresponse.ts
+  - src/models/tilestimebetweenvisitsresponse.ts
+  - src/models/tilestimelinetiledata.ts
+  - src/models/tilestimelinetileresponse.ts
+  - src/models/tilesuniquesessionsresponse.ts
+  - src/models/tilesuniquevisitorsresponse.ts
+  - src/models/tilesutmtrafficsourcedata.ts
+  - src/models/tilesutmtrafficsourceresponse.ts
+  - src/models/tileswauresponse.ts
+  - src/models/typesattributionbyoriginresponse.ts
+  - src/models/typesattributionbyutmresponse.ts
+  - src/models/typeschurnrateresponse.ts
+  - src/models/typescohortanalysisresponse.ts
+  - src/models/typescohortdata.ts
+  - src/models/typescohortrevenuemetricsrequest.ts
+  - src/models/typescohortrevenuemetricsresponse.ts
+  - src/models/typesconversionmetricsresponse.ts
+  - src/models/typescreatepaymentproviderrequest.ts
+  - src/models/typescreateprojectrequest.ts
+  - src/models/typescustomerprofileresponse.ts
+  - src/models/typesdashboardresponse.ts
+  - src/models/typeseventfilteroptionsresponse.ts
+  - src/models/typeseventsovertimedatapoint.ts
+  - src/models/typeslistpaymentprovidersresponse.ts
+  - src/models/typesloginrequest.ts
+  - src/models/typesloginresponse.ts
+  - src/models/typesmanualidentifyrequest.ts
+  - src/models/typesmanualidentifyresponse.ts
+  - src/models/typesoriginattributiondatapoint.ts
+  - src/models/typespayment.ts
+  - src/models/typespaymentproviderresponse.ts
+  - src/models/typesproviderfield.ts
+  - src/models/typesproviderinstructionsresponse.ts
+  - src/models/typesrecentevent.ts
+  - src/models/typesrecenteventsresponse.ts
+  - src/models/typesrevenueovertimedatapoint.ts
+  - src/models/typesstripeconnectcallbackresponse.ts
+  - src/models/typestimelinedatapoint.ts
+  - src/models/typestimelineresponse.ts
+  - src/models/typestimerange.ts
+  - src/models/typestopcustomer.ts
+  - src/models/typestopcustomersresponse.ts
+  - src/models/typestopvisitor.ts
+  - src/models/typestopvisitorsresponse.ts
+  - src/models/typesupdatepaymentproviderrequest.ts
+  - src/models/typesupdateprojectrequest.ts
+  - src/models/typesutmattributiondatapoint.ts
+  - src/models/typesvisitordatapoint.ts
+  - src/models/typesvisitorevent.ts
+  - src/models/typesvisitorprofileresponse.ts
+  - src/models/typesvisitorsbydeviceresponse.ts
+  - src/sdk/analytics.ts
+  - src/sdk/authentication.ts
+  - src/sdk/index.ts
+  - src/sdk/paymentproviders.ts
+  - src/sdk/projects.ts
+  - src/sdk/revenue.ts
+  - src/sdk/sdk.ts
+  - src/types/async.ts
+  - src/types/blobs.ts
+  - src/types/constdatetime.ts
+  - src/types/enums.ts
+  - src/types/fp.ts
+  - src/types/index.ts
+  - src/types/operations.ts
+  - src/types/rfcdate.ts
+  - src/types/streams.ts
+  - src/types/union.ts
+  - tsconfig.json
+examples:
+  get_/api/v1/analytics/events/filter-options:
+    speakeasy-default-get-/api/v1-/analytics/events/filter-options:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/events/recent:
+    speakeasy-default-get-/api/v1-/analytics/events/recent:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          event_name: "page_view,click"
+          external_id: "ext_789"
+          limit: 50
+          offset: 0
+          page_path: "/pricing"
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          traffic_origin: "google.com"
+          user_id: "user_456"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/retention/churn-rate:
+    speakeasy-default-get-/api/v1-/analytics/retention/churn-rate:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/retention/cohorts:
+    speakeasy-default-get-/api/v1-/analytics/retention/cohorts:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/tiles/bounce-rate:
+    speakeasy-default-get-/api/v1-/analytics/tiles/bounce-rate:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/tiles/dau:
+    speakeasy-default-get-/api/v1-/analytics/tiles/dau:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/tiles/mau:
+    speakeasy-default-get-/api/v1-/analytics/tiles/mau:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/tiles/pages-per-session:
+    speakeasy-default-get-/api/v1-/analytics/tiles/pages-per-session:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/tiles/return-rate:
+    speakeasy-default-get-/api/v1-/analytics/tiles/return-rate:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/tiles/session-duration:
+    speakeasy-default-get-/api/v1-/analytics/tiles/session-duration:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/tiles/time-between-visits:
+    speakeasy-default-get-/api/v1-/analytics/tiles/time-between-visits:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/tiles/traffic-by-country:
+    speakeasy-default-get-/api/v1-/analytics/tiles/traffic-by-country:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/tiles/traffic-by-referer:
+    speakeasy-default-get-/api/v1-/analytics/tiles/traffic-by-referer:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/tiles/traffic-by-utm:
+    speakeasy-default-get-/api/v1-/analytics/tiles/traffic-by-utm:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/tiles/unique-sessions:
+    speakeasy-default-get-/api/v1-/analytics/tiles/unique-sessions:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/tiles/unique-visitors:
+    speakeasy-default-get-/api/v1-/analytics/tiles/unique-visitors:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/tiles/wau:
+    speakeasy-default-get-/api/v1-/analytics/tiles/wau:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/timeline:
+    speakeasy-default-get-/api/v1-/analytics/timeline:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/visitors/device:
+    speakeasy-default-get-/api/v1-/analytics/visitors/device:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  post_/api/v1/analytics/visitors/identify:
+    speakeasy-default-post-/api/v1-/analytics/visitors/identify:
+      requestBody:
+        application/json: {"project_id": "<id>", "visitor_id": "<id>"}
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/visitors/profile:
+    speakeasy-default-get-/api/v1-/analytics/visitors/profile:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          project_id: "proj_123"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/analytics/visitors/top:
+    speakeasy-default-get-/api/v1-/analytics/visitors/top:
+      parameters:
+        query:
+          customer_id: "cus_xyz789"
+          limit: 50
+          offset: 0
+          project_id: "proj_123"
+          referrer: "https://google.com"
+          time_range: "last_7_days"
+          utmtag: "utm_source"
+          utmtagValue: "google"
+          visitor_id: "visitor_abc123"
+      responses:
+        "200":
+          application/json: {}
+  post_/api/v1/auth/login:
+    speakeasy-default-post-/api/v1-/auth/login:
+      requestBody:
+        application/json: {"password": "DMo12Mxu4PYpczS", "username": "Hettie.Stanton"}
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/payment-providers:
+    speakeasy-default-get-/api/v1-/payment-providers:
+      responses:
+        "200":
+          application/json: {"providers": [{"created_at": "2024-01-15T10:30:00Z", "id": "550e8400-e29b-41d4-a716-446655440000", "is_active": true, "last_synced_at": "2024-01-15T10:30:00Z", "organization_id": "770e8400-e29b-41d4-a716-446655440002", "project_id": "660e8400-e29b-41d4-a716-446655440001", "provider_type": "stripe", "updated_at": "2024-01-15T10:30:00Z"}], "total": 3}
+  post_/api/v1/payment-providers:
+    speakeasy-default-post-/api/v1-/payment-providers:
+      requestBody:
+        application/json: {"api_key": "sk_test_xxxxx", "project_id": "550e8400-e29b-41d4-a716-446655440000", "provider_type": "stripe", "webhook_secret": "whsec_xxxxx"}
+      responses:
+        "201":
+          application/json: {"created_at": "2024-01-15T10:30:00Z", "id": "550e8400-e29b-41d4-a716-446655440000", "is_active": true, "last_synced_at": "2024-01-15T10:30:00Z", "organization_id": "770e8400-e29b-41d4-a716-446655440002", "project_id": "660e8400-e29b-41d4-a716-446655440001", "provider_type": "stripe", "updated_at": "2024-01-15T10:30:00Z"}
+  get_/api/v1/payment-providers/instructions:
+    speakeasy-default-get-/api/v1-/payment-providers/instructions:
+      parameters:
+        query:
+          provider_type: "stripe"
+      responses:
+        "200":
+          application/json: {"connection_method": "oauth", "fields": [{"help_text": "Your Stripe secret key", "label": "API Key", "name": "api_key", "placeholder": "sk_live_xxxxx", "required": true, "type": "password"}], "instructions": "Click the button below to connect your Stripe account", "oauth_url": "https://connect.stripe.com/oauth/authorize?...", "provider_type": "stripe"}
+  get_/api/v1/payment-providers/stripe/app/callback:
+    speakeasy-default-get-/api/v1-/payment-providers/stripe/app/callback:
+      parameters:
+        query:
+          code: "<value>"
+          state: "Rhode Island"
+      responses:
+        "200":
+          application/json: {"backfill_status": "started", "message": "Successfully connected Stripe account", "provider": {"created_at": "2024-01-15T10:30:00Z", "id": "550e8400-e29b-41d4-a716-446655440000", "is_active": true, "last_synced_at": "2024-01-15T10:30:00Z", "organization_id": "770e8400-e29b-41d4-a716-446655440002", "project_id": "660e8400-e29b-41d4-a716-446655440001", "provider_type": "stripe", "updated_at": "2024-01-15T10:30:00Z"}, "success": true}
+  delete_/api/v1/payment-providers/{id}:
+    speakeasy-default-delete-/api/v1-/payment-providers/{id}:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "200":
+          application/json: {"key": "<value>"}
+  get_/api/v1/payment-providers/{id}:
+    speakeasy-default-get-/api/v1-/payment-providers/{id}:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "200":
+          application/json: {"created_at": "2024-01-15T10:30:00Z", "id": "550e8400-e29b-41d4-a716-446655440000", "is_active": true, "last_synced_at": "2024-01-15T10:30:00Z", "organization_id": "770e8400-e29b-41d4-a716-446655440002", "project_id": "660e8400-e29b-41d4-a716-446655440001", "provider_type": "stripe", "updated_at": "2024-01-15T10:30:00Z"}
+  put_/api/v1/payment-providers/{id}:
+    speakeasy-default-put-/api/v1-/payment-providers/{id}:
+      parameters:
+        path:
+          id: "<id>"
+      requestBody:
+        application/json: {"api_key": "sk_test_xxxxx", "is_active": true, "webhook_secret": "whsec_xxxxx"}
+      responses:
+        "200":
+          application/json: {"created_at": "2024-01-15T10:30:00Z", "id": "550e8400-e29b-41d4-a716-446655440000", "is_active": true, "last_synced_at": "2024-01-15T10:30:00Z", "organization_id": "770e8400-e29b-41d4-a716-446655440002", "project_id": "660e8400-e29b-41d4-a716-446655440001", "provider_type": "stripe", "updated_at": "2024-01-15T10:30:00Z"}
+  post_/api/v1/projects:
+    speakeasy-default-post-/api/v1-/projects:
+      requestBody:
+        application/json: {"allow_localhost": false, "name": "My Awesome Project", "website_url": "https://example.com"}
+      responses:
+        "201":
+          application/json: {"allow_local_host": false, "created_at": "2024-01-15T10:30:00Z", "domain": "https://example.com", "first_event_received_at": "2024-01-15T10:30:00Z", "id": "550e8400-e29b-41d4-a716-446655440000", "name": "My Awesome Project", "organization_id": "660e8400-e29b-41d4-a716-446655440001", "project_token": "zori_pt_1234567890", "updated_at": "2024-01-15T10:30:00Z"}
+  get_/api/v1/projects/list:
+    speakeasy-default-get-/api/v1-/projects/list:
+      responses:
+        "200":
+          application/json: {"projects": [{"allow_local_host": false, "created_at": "2024-01-15T10:30:00Z", "domain": "https://example.com", "first_event_received_at": "2024-01-15T10:30:00Z", "id": "550e8400-e29b-41d4-a716-446655440000", "name": "My Awesome Project", "organization_id": "660e8400-e29b-41d4-a716-446655440001", "project_token": "zori_pt_1234567890", "updated_at": "2024-01-15T10:30:00Z"}], "total": 10}
+  delete_/api/v1/projects/{id}:
+    speakeasy-default-delete-/api/v1-/projects/{id}:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "200":
+          application/json: {"key": "<value>", "key1": "<value>"}
+  get_/api/v1/projects/{id}:
+    speakeasy-default-get-/api/v1-/projects/{id}:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "200":
+          application/json: {"allow_local_host": false, "created_at": "2024-01-15T10:30:00Z", "domain": "https://example.com", "first_event_received_at": "2024-01-15T10:30:00Z", "id": "550e8400-e29b-41d4-a716-446655440000", "name": "My Awesome Project", "organization_id": "660e8400-e29b-41d4-a716-446655440001", "project_token": "zori_pt_1234567890", "updated_at": "2024-01-15T10:30:00Z"}
+  put_/api/v1/projects/{id}:
+    speakeasy-default-put-/api/v1-/projects/{id}:
+      parameters:
+        path:
+          id: "<id>"
+      requestBody:
+        application/json: {"allow_localhost": true, "name": "Updated Project Name", "website_url": "https://updated-example.com"}
+      responses:
+        "200":
+          application/json: {"allow_local_host": false, "created_at": "2024-01-15T10:30:00Z", "domain": "https://example.com", "first_event_received_at": "2024-01-15T10:30:00Z", "id": "550e8400-e29b-41d4-a716-446655440000", "name": "My Awesome Project", "organization_id": "660e8400-e29b-41d4-a716-446655440001", "project_token": "zori_pt_1234567890", "updated_at": "2024-01-15T10:30:00Z"}
+  get_/api/v1/revenue/attribution/origin:
+    speakeasy-default-get-/api/v1-/revenue/attribution/origin:
+      parameters:
+        query:
+          project_id: "<id>"
+          time_range: "last_hour"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/revenue/attribution/utm:
+    speakeasy-default-get-/api/v1-/revenue/attribution/utm:
+      parameters:
+        query:
+          project_id: "<id>"
+          time_range: "last_7_days"
+      responses:
+        "200":
+          application/json: {}
+  post_/api/v1/revenue/cohort/metrics:
+    speakeasy-default-post-/api/v1-/revenue/cohort/metrics:
+      requestBody:
+        application/json: {"project_id": "<id>", "visitor_ids": []}
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/revenue/conversion/metrics:
+    speakeasy-default-get-/api/v1-/revenue/conversion/metrics:
+      parameters:
+        query:
+          project_id: "<id>"
+          time_range: "last_hour"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/revenue/customers/profile:
+    speakeasy-default-get-/api/v1-/revenue/customers/profile:
+      parameters:
+        query:
+          project_id: "<id>"
+          visitor_id: "<id>"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/revenue/customers/top:
+    speakeasy-default-get-/api/v1-/revenue/customers/top:
+      parameters:
+        query:
+          project_id: "<id>"
+          time_range: "last_7_days"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/revenue/dashboard:
+    speakeasy-default-get-/api/v1-/revenue/dashboard:
+      parameters:
+        query:
+          project_id: "<id>"
+          time_range: "last_hour"
+      responses:
+        "200":
+          application/json: {}
+  get_/api/v1/revenue/timeline:
+    speakeasy-default-get-/api/v1-/revenue/timeline:
+      parameters:
+        query:
+          project_id: "<id>"
+          time_range: "last_hour"
+      responses:
+        "200":
+          application/json: {}
+examplesVersion: 1.0.2

@@ -1,0 +1,36 @@
+speakeasyVersion: 1.658.1
+sources:
+    ZoriHQ-OAS:
+        sourceNamespace: zori
+        sourceRevisionDigest: sha256:e0688a4ff77cbc67d510e915a73ef9f3347ba5f707c15aff47cb1e65ea40be7d
+        sourceBlobDigest: sha256:4e9ad925103318b6f89e4e96df38004de8b7ec8578e45adb7420737e48a85c6e
+        tags:
+            - latest
+targets:
+    zori-hq:
+        source: ZoriHQ-OAS
+        sourceNamespace: zori
+        sourceRevisionDigest: sha256:e0688a4ff77cbc67d510e915a73ef9f3347ba5f707c15aff47cb1e65ea40be7d
+        sourceBlobDigest: sha256:4e9ad925103318b6f89e4e96df38004de8b7ec8578e45adb7420737e48a85c6e
+        codeSamplesNamespace: zori-hq-oas-typescript-code-samples
+        codeSamplesRevisionDigest: sha256:9c41e07ec2fbb07eb75a33528438bd06b981dec8fa0ad337de9fe54e265673f6
+workflow:
+    workflowVersion: 1.0.0
+    speakeasyVersion: latest
+    sources:
+        ZoriHQ-OAS:
+            inputs:
+                - location: registry.speakeasyapi.dev/zorihq/dev/zori@latest
+            output: .speakeasy/out.openapi.yaml
+            registry:
+                location: registry.speakeasyapi.dev/zorihq/dev/zori-hq-oas
+    targets:
+        zori-hq:
+            target: typescript
+            source: ZoriHQ-OAS
+            codeSamples:
+                registry:
+                    location: registry.speakeasyapi.dev/zorihq/dev/zori-hq-oas-typescript-code-samples
+                labelOverride:
+                    fixedValue: Typescript (SDK)
+                blocking: false

@@ -1,0 +1,4372 @@
+openapi: 3.0.0
+info:
+  contact:
+    email: support@zorihq.com
+    name: Zori Support
+    url: 'https://www.zorihq.com/support'
+  license:
+    name: Apache 2.0
+    url: 'https://www.apache.org/licenses/LICENSE-2.0.html'
+  termsOfService: 'https://swagger.io/terms/'
+  title: OpenAPI Specification for Zori server
+  version: '1.0'
+servers:
+  - url: /api/v1
+paths:
+  /api/v1/analytics/events/filter-options:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.EventFilterOptionsResponse'
+          description: 'Filter options for traffic origins, pages, and event names'
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: >-
+        Get unique traffic origins, page paths, and event names to populate
+        filter dropdowns
+      summary: Get event filter options
+  /api/v1/analytics/events/recent:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 'page_view,click'
+          in: query
+          name: event_name
+          schema:
+            type: string
+        - example: ext_789
+          in: query
+          name: external_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: /pricing
+          in: query
+          name: page_path
+          schema:
+            type: string
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: google.com
+          in: query
+          name: traffic_origin
+          schema:
+            type: string
+        - example: user_456
+          in: query
+          name: user_id
+          schema:
+            type: string
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.RecentEventsResponse'
+          description: List of recent events with pagination info
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: >-
+        Get a list of recent events with optional filters (visitor_id, user_id,
+        external_id, traffic_origin, page_path, event_name)
+      summary: Get recent events
+  /api/v1/analytics/retention/churn-rate:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.ChurnRateResponse'
+          description: Churn rate metrics
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: Get metrics about user churn based on inactivity threshold
+      summary: Get churn rate
+  /api/v1/analytics/retention/cohorts:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.CohortAnalysisResponse'
+          description: Cohort analysis data
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: Get cohort retention analysis showing how user groups retain over time
+      summary: Get cohort analysis
+  /api/v1/analytics/tiles/bounce-rate:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tiles.BounceRateResponse'
+          description: Bounce rate with period comparison
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: >-
+        Get bounce rate percentage for current period compared to the previous
+        period
+      summary: Get bounce rate tile
+  /api/v1/analytics/tiles/dau:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tiles.DAUResponse'
+          description: Daily active users with period comparison
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: Get daily active user count (last 24h) compared to the previous day
+      summary: Get daily active users tile
+  /api/v1/analytics/tiles/mau:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tiles.MAUResponse'
+          description: Monthly active users with period comparison
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: >-
+        Get monthly active user count (last 30 days) compared to the previous
+        month
+      summary: Get monthly active users tile
+  /api/v1/analytics/tiles/pages-per-session:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tiles.PagesPerSessionResponse'
+          description: Pages per session with period comparison
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: >-
+        Get average number of pages viewed per session for current period
+        compared to the previous period
+      summary: Get pages per session tile
+  /api/v1/analytics/tiles/return-rate:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tiles.ReturnRateResponse'
+          description: Return rate with period comparison
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: >-
+        Get percentage of visitors with more than one session for current period
+        compared to the previous period
+      summary: Get return rate tile
+  /api/v1/analytics/tiles/session-duration:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tiles.SessionDurationResponse'
+          description: Session duration with period comparison
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: >-
+        Get average session duration in seconds for current period compared to
+        the previous period
+      summary: Get session duration tile
+  /api/v1/analytics/tiles/time-between-visits:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tiles.TimeBetweenVisitsResponse'
+          description: Time between visits with period comparison
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: >-
+        Get average hours between consecutive visits per visitor for current
+        period compared to the previous period
+      summary: Get time between visits tile
+  /api/v1/analytics/tiles/traffic-by-country:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tiles.CountryTrafficSourceResponse'
+          description: Unique visitors grouped by country
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: Get unique visitor counts grouped by country code
+      summary: Get traffic by country
+  /api/v1/analytics/tiles/traffic-by-referer:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tiles.RefererTrafficSourceResponse'
+          description: Unique visitors grouped by referer
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: Get unique visitor counts grouped by referrer domain (traffic source)
+      summary: Get traffic by referer
+  /api/v1/analytics/tiles/traffic-by-utm:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tiles.UTMTrafficSourceResponse'
+          description: Unique visitors grouped by UTM parameters
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: 'Get unique visitor counts grouped by UTM source, medium, and campaign'
+      summary: Get traffic by UTM parameters
+  /api/v1/analytics/tiles/unique-sessions:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tiles.UniqueSessionsResponse'
+          description: Unique sessions count with period comparison
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: >-
+        Get unique session count for current period compared to the previous
+        period
+      summary: Get unique sessions tile
+  /api/v1/analytics/tiles/unique-visitors:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tiles.UniqueVisitorsResponse'
+          description: Unique visitors count with period comparison
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: >-
+        Get unique visitor count for current period compared to the previous
+        period
+      summary: Get unique visitors tile
+  /api/v1/analytics/tiles/wau:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tiles.WAUResponse'
+          description: Weekly active users with period comparison
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: Get weekly active user count (last 7 days) compared to the previous week
+      summary: Get weekly active users tile
+  /api/v1/analytics/timeline:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tiles.TimelineTileResponse'
+          description: Unique visitors timeline data
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: >-
+        Get unique visitor counts over time, split by mobile and desktop devices
+        for chart visualization
+      summary: Get unique visitors timeline
+  /api/v1/analytics/visitors/device:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.VisitorsByDeviceResponse'
+          description: Visitors grouped by device type
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: >-
+        Get visitor counts grouped by device type (mobile, desktop, tablet) over
+        a specified time range
+      summary: Get visitors by device type
+  /api/v1/analytics/visitors/identify:
+    post:
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.ManualIdentifyResponse'
+          description: Identification successful
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: >-
+        Manually identify a visitor by updating their profile information from
+        the dashboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/types.ManualIdentifyRequest'
+        description: Identification details
+        required: true
+      summary: Manually identify a visitor
+  /api/v1/analytics/visitors/profile:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.VisitorProfileResponse'
+          description: Visitor profile details
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '404':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Visitor not found
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: >-
+        Get detailed information about a specific visitor including their event
+        history and aggregated statistics
+      summary: Get visitor profile
+  /api/v1/analytics/visitors/top:
+    get:
+      parameters:
+        - example: cus_xyz789
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - example: 50
+          in: query
+          name: limit
+          schema:
+            default: 50
+            maximum: 100
+            minimum: 1
+            type: integer
+        - example: 0
+          in: query
+          name: offset
+          schema:
+            default: 0
+            minimum: 0
+            type: integer
+        - example: proj_123
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - example: 'https://google.com'
+          in: query
+          name: referrer
+          schema:
+            type: string
+        - example: last_7_days
+          in: query
+          name: time_range
+          required: true
+          schema:
+            default: last_7_days
+            enum:
+              - last_hour
+              - today
+              - yesterday
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+          x-enum-varnames:
+            - TimeBoundariesHour
+            - TimeBoundariesToday
+            - TimeBoundariesYesterday
+            - TimeBoundariesLastWeek
+            - TimeBoundariesLastMonth
+            - TimeBoundariesLast90Days
+        - example: utm_source
+          in: query
+          name: utmtag
+          schema:
+            type: string
+        - example: google
+          in: query
+          name: utmtagValue
+          schema:
+            type: string
+        - example: visitor_abc123
+          in: query
+          name: visitor_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.TopVisitorsResponse'
+          description: List of top visitors with payment data
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Analytics
+      description: >-
+        Get top visitors grouped by identified information (user_id,
+        external_id, email) with payment metrics including revenue, distinct
+        payments, and time to first purchase
+      summary: Get top visitors with payment data
+  /api/v1/auth/login:
+    post:
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.LoginResponse'
+          description: JWT token and organization ID
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+          description: Invalid request body
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+          description: Invalid credentials
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+          description: Internal server error
+      tags:
+        - Authentication
+      description: >-
+        Authenticate with admin credentials and receive a JWT token (OSS mode
+        only)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/types.LoginRequest'
+        description: Admin credentials
+        required: true
+      summary: Login to OSS deployment
+  /api/v1/payment-providers:
+    get:
+      parameters:
+        - description: Filter by project ID
+          in: query
+          name: project_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.ListPaymentProvidersResponse'
+          description: List of payment providers
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Payment Providers
+      description: Get all payment providers for the organization
+      summary: List payment providers
+    post:
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.PaymentProviderResponse'
+          description: Created payment provider
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request or validation failed
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Project not found
+        '409':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Provider already exists for this project
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Payment Providers
+      description: Connect a new payment provider to a project
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/types.CreatePaymentProviderRequest'
+        description: Payment provider details
+        required: true
+      summary: Create a new payment provider
+  /api/v1/payment-providers/instructions:
+    get:
+      parameters:
+        - description: Provider type
+          in: query
+          name: provider_type
+          required: true
+          schema:
+            enum:
+              - stripe
+              - paddle
+              - paypal
+              - lemon_squeezy
+              - square
+            type: string
+        - description: Project ID (required for Stripe Connect)
+          in: query
+          name: project_id
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.ProviderInstructionsResponse'
+          description: Connection instructions
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Payment Providers
+      description: >-
+        Get instructions for connecting a payment provider (OAuth URL or manual
+        credentials)
+      summary: Get provider connection instructions
+  /api/v1/payment-providers/stripe/app/callback:
+    get:
+      parameters:
+        - description: Authorization code
+          in: query
+          name: code
+          required: true
+          schema:
+            type: string
+        - description: State parameter for CSRF protection
+          in: query
+          name: state
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.StripeConnectCallbackResponse'
+          description: Connection successful
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      tags:
+        - Payment Providers
+      description: >-
+        Handle the OAuth redirect from Stripe App installation and create
+        payment provider
+      summary: Handle Stripe App OAuth callback
+  '/api/v1/payment-providers/{id}':
+    delete:
+      parameters:
+        - description: Provider ID
+          in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+          description: Deletion confirmation
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Provider not found
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Payment Providers
+      description: Disconnect a payment provider from a project
+      summary: Delete a payment provider
+    get:
+      parameters:
+        - description: Provider ID
+          in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.PaymentProviderResponse'
+          description: Payment provider details
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Provider not found
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Payment Providers
+      description: Get a single payment provider by ID
+      summary: Get a payment provider
+    put:
+      parameters:
+        - description: Provider ID
+          in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.PaymentProviderResponse'
+          description: Updated payment provider
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Provider not found
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Payment Providers
+      description: Update payment provider credentials or settings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/types.UpdatePaymentProviderRequest'
+        description: Update details
+        required: true
+      summary: Update a payment provider
+  /api/v1/projects:
+    post:
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/services.ProjectResponse'
+          description: Created project
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request or validation failed
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '409':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Project with this name already exists
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Projects
+      description: Create a new project for the authenticated user's organization
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/types.CreateProjectRequest'
+        description: Project creation details
+        required: true
+      summary: Create a new project
+  /api/v1/projects/list:
+    get:
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/services.ListProjectsResponse'
+          description: List of projects
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Projects
+      description: >-
+        Get a list of all projects belonging to the authenticated user's
+        organization
+      summary: List organization projects
+  '/api/v1/projects/{id}':
+    delete:
+      parameters:
+        - description: Project ID
+          in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+          description: Deletion confirmation
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '404':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Project not found
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Projects
+      description: Delete a project and all its associated data
+      summary: Delete a project
+    get:
+      parameters:
+        - description: Project ID
+          in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/services.ProjectResponse'
+          description: Project details
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '404':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Project not found
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Projects
+      description: Get a single project by its ID
+      summary: Get a project
+    put:
+      parameters:
+        - description: Project ID
+          in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/services.ProjectResponse'
+          description: Updated project
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request or validation failed
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '404':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Project not found
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Projects
+      description: Update an existing project's details
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/types.UpdateProjectRequest'
+        description: Project update details
+        required: true
+      summary: Update a project
+  /api/v1/revenue/attribution/origin:
+    get:
+      parameters:
+        - description: Project ID
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - description: Time range
+          in: query
+          name: time_range
+          required: true
+          schema:
+            enum:
+              - last_hour
+              - today
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.AttributionByOriginResponse'
+          description: Revenue attribution by origin
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Revenue
+      description: >-
+        Get revenue metrics grouped by traffic origin (referrer domain) using
+        first-touch attribution
+      summary: Get revenue attribution by traffic origin
+  /api/v1/revenue/attribution/utm:
+    get:
+      parameters:
+        - description: Project ID
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - description: Time range
+          in: query
+          name: time_range
+          required: true
+          schema:
+            enum:
+              - last_hour
+              - today
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+        - description: 'UTM type: source, medium, or campaign (default: source)'
+          in: query
+          name: utm_type
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.AttributionByUTMResponse'
+          description: Revenue attribution by UTM parameters
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Revenue
+      description: >-
+        Get revenue metrics grouped by UTM source, medium, or campaign using
+        first-touch attribution
+      summary: Get revenue attribution by UTM parameters
+  /api/v1/revenue/cohort/metrics:
+    post:
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.CohortRevenueMetricsResponse'
+          description: Cohort revenue metrics
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Revenue
+      description: >-
+        Analyze revenue metrics for a specific cohort of visitors, including
+        total revenue, conversion rates, and time to first purchase
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/types.CohortRevenueMetricsRequest'
+        description: Cohort analysis request with visitor IDs
+        required: true
+      summary: Get cohort revenue metrics
+  /api/v1/revenue/conversion/metrics:
+    get:
+      parameters:
+        - description: Project ID
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - description: Time range
+          in: query
+          name: time_range
+          required: true
+          schema:
+            enum:
+              - last_hour
+              - today
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.ConversionMetricsResponse'
+          description: Conversion metrics
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Revenue
+      description: >-
+        Get conversion funnel metrics including conversion rate, time to
+        purchase, and customer lifetime value
+      summary: Get conversion metrics
+  /api/v1/revenue/customers/profile:
+    get:
+      parameters:
+        - description: Project ID
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - description: Visitor ID
+          in: query
+          name: visitor_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.CustomerProfileResponse'
+          description: Customer revenue profile
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '404':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Customer not found
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Revenue
+      description: >-
+        Get detailed revenue information for a specific customer including
+        payment history and attribution
+      summary: Get customer revenue profile
+  /api/v1/revenue/customers/top:
+    get:
+      parameters:
+        - description: Project ID
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - description: Time range
+          in: query
+          name: time_range
+          required: true
+          schema:
+            enum:
+              - last_hour
+              - today
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+        - description: 'Maximum number of customers to return (default: 50)'
+          in: query
+          name: limit
+          schema:
+            type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.TopCustomersResponse'
+          description: List of top customers
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Revenue
+      description: Get a list of customers ranked by total revenue
+      summary: Get top revenue customers
+  /api/v1/revenue/dashboard:
+    get:
+      parameters:
+        - description: Project ID
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - description: Time range
+          in: query
+          name: time_range
+          required: true
+          schema:
+            enum:
+              - last_hour
+              - today
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.DashboardResponse'
+          description: Revenue dashboard metrics
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Revenue
+      description: >-
+        Get key revenue metrics including total revenue, conversion rate, and
+        average order value
+      summary: Get revenue dashboard
+  /api/v1/revenue/timeline:
+    get:
+      parameters:
+        - description: Project ID
+          in: query
+          name: project_id
+          required: true
+          schema:
+            type: string
+        - description: Time range
+          in: query
+          name: time_range
+          required: true
+          schema:
+            enum:
+              - last_hour
+              - today
+              - last_7_days
+              - last_30_days
+              - last_90_days
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/types.TimelineResponse'
+          description: Revenue timeline data
+        '400':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Invalid request parameters
+        '401':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+          description: Internal server error
+      security:
+        - ApiKeyAuth: []
+      tags:
+        - Revenue
+      description: Get revenue metrics over time for chart visualization
+      summary: Get revenue timeline
+components:
+  schemas:
+    filters.TimeBoundaries:
+      enum:
+        - last_hour
+        - today
+        - yesterday
+        - last_7_days
+        - last_30_days
+        - last_90_days
+      type: string
+      x-enum-varnames:
+        - TimeBoundariesHour
+        - TimeBoundariesToday
+        - TimeBoundariesYesterday
+        - TimeBoundariesLastWeek
+        - TimeBoundariesLastMonth
+        - TimeBoundariesLast90Days
+    models.Project:
+      properties:
+        allow_local_host:
+          example: false
+          type: boolean
+        created_at:
+          example: '2024-01-15T10:30:00Z'
+          type: string
+        domain:
+          example: 'https://example.com'
+          type: string
+        first_event_received_at:
+          example: '2024-01-15T10:30:00Z'
+          type: string
+        id:
+          example: 550e8400-e29b-41d4-a716-446655440000
+          type: string
+        name:
+          example: My Awesome Project
+          type: string
+        organization_id:
+          example: 660e8400-e29b-41d4-a716-446655440001
+          type: string
+        project_token:
+          example: zori_pt_1234567890
+          type: string
+        updated_at:
+          example: '2024-01-15T10:30:00Z'
+          type: string
+      type: object
+    models.ProviderType:
+      enum:
+        - stripe
+        - paddle
+        - paypal
+        - lemon_squeezy
+        - square
+      type: string
+      x-enum-varnames:
+        - ProviderTypeStripe
+        - ProviderTypePaddle
+        - ProviderTypePayPal
+        - ProviderTypeLemonSqueezy
+        - ProviderTypeSquare
+    services.ListProjectsResponse:
+      properties:
+        projects:
+          items:
+            $ref: '#/components/schemas/models.Project'
+          type: array
+        total:
+          example: 10
+          type: integer
+      type: object
+    services.ProjectResponse:
+      properties:
+        allow_local_host:
+          example: false
+          type: boolean
+        created_at:
+          example: '2024-01-15T10:30:00Z'
+          type: string
+        domain:
+          example: 'https://example.com'
+          type: string
+        first_event_received_at:
+          example: '2024-01-15T10:30:00Z'
+          type: string
+        id:
+          example: 550e8400-e29b-41d4-a716-446655440000
+          type: string
+        name:
+          example: My Awesome Project
+          type: string
+        organization_id:
+          example: 660e8400-e29b-41d4-a716-446655440001
+          type: string
+        project_token:
+          example: zori_pt_1234567890
+          type: string
+        updated_at:
+          example: '2024-01-15T10:30:00Z'
+          type: string
+      type: object
+    tiles.BounceRateResponse:
+      properties:
+        previous_rate:
+          type: number
+        rate:
+          type: number
+      type: object
+    tiles.CardPrecision:
+      enum:
+        - minutes
+        - hourly
+        - daily
+        - weekly
+        - monthly
+      type: string
+      x-enum-varnames:
+        - CardPrecisionMinutes
+        - CardPrecisionHourly
+        - CardPrecisionDaily
+        - CardPrecisionWeekly
+        - CardPrecisionMonthly
+    tiles.CountryTrafficSourceData:
+      properties:
+        count:
+          type: integer
+        country:
+          type: string
+        previous_count:
+          type: integer
+      type: object
+    tiles.CountryTrafficSourceResponse:
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/tiles.CountryTrafficSourceData'
+          type: array
+      type: object
+    tiles.DAUResponse:
+      properties:
+        count:
+          type: integer
+        previous_count:
+          type: integer
+      type: object
+    tiles.MAUResponse:
+      properties:
+        count:
+          type: integer
+        previous_count:
+          type: integer
+      type: object
+    tiles.PagesPerSessionResponse:
+      properties:
+        avg_pages:
+          type: number
+        previous_avg_pages:
+          type: number
+      type: object
+    tiles.RefererTrafficSourceData:
+      properties:
+        count:
+          type: integer
+        previous_count:
+          type: integer
+        previous_revenue:
+          type: integer
+        referer_url:
+          type: string
+        revenue:
+          type: integer
+      type: object
+    tiles.RefererTrafficSourceResponse:
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/tiles.RefererTrafficSourceData'
+          type: array
+      type: object
+    tiles.ReturnRateResponse:
+      properties:
+        previous_rate:
+          type: number
+        rate:
+          type: number
+      type: object
+    tiles.SessionDurationResponse:
+      properties:
+        avg_duration:
+          type: number
+        previous_avg_duration:
+          type: number
+      type: object
+    tiles.TimeBetweenVisitsResponse:
+      properties:
+        avg_hours:
+          type: number
+        previous_avg_hours:
+          type: number
+      type: object
+    tiles.TimelineTileData:
+      properties:
+        num_desktop_visits:
+          type: integer
+        num_mobile_visits:
+          type: integer
+        num_revenue:
+          type: integer
+        num_unknown_visits:
+          type: integer
+        time_bucket:
+          type: string
+      type: object
+    tiles.TimelineTileResponse:
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/tiles.TimelineTileData'
+          type: array
+        precision:
+          $ref: '#/components/schemas/tiles.CardPrecision'
+        total_visits:
+          type: integer
+      type: object
+    tiles.UTMTrafficSourceData:
+      properties:
+        count:
+          type: integer
+        previous_count:
+          type: integer
+        previous_revenue:
+          type: integer
+        revenue:
+          type: integer
+        utm_campaign:
+          type: string
+        utm_medium:
+          type: string
+        utm_source:
+          type: string
+      type: object
+    tiles.UTMTrafficSourceResponse:
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/tiles.UTMTrafficSourceData'
+          type: array
+      type: object
+    tiles.UniqueSessionsResponse:
+      properties:
+        count:
+          type: integer
+        previous_count:
+          type: integer
+      type: object
+    tiles.UniqueVisitorsResponse:
+      properties:
+        count:
+          type: integer
+        previous_count:
+          type: integer
+      type: object
+    tiles.WAUResponse:
+      properties:
+        count:
+          type: integer
+        previous_count:
+          type: integer
+      type: object
+    types.AttributionByOriginResponse:
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/types.OriginAttributionDataPoint'
+          type: array
+      type: object
+    types.AttributionByUTMResponse:
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/types.UTMAttributionDataPoint'
+          type: array
+      type: object
+    types.ChurnRateResponse:
+      properties:
+        churn_rate_percent:
+          type: number
+        churn_threshold_days:
+          type: integer
+        churned_users:
+          type: integer
+        total_users:
+          type: integer
+      type: object
+    types.CohortAnalysisResponse:
+      properties:
+        cohorts:
+          items:
+            $ref: '#/components/schemas/types.CohortData'
+          type: array
+      type: object
+    types.CohortData:
+      properties:
+        cohort_period:
+          type: string
+        cohort_size:
+          type: integer
+        month_1_retention:
+          type: number
+        month_2_retention:
+          type: number
+        month_3_retention:
+          type: number
+        week_1_retention:
+          type: number
+        week_2_retention:
+          type: number
+        week_4_retention:
+          type: number
+      type: object
+    types.CohortRevenueMetricsRequest:
+      properties:
+        project_id:
+          type: string
+        time_range:
+          $ref: '#/components/schemas/types.TimeRange'
+        visitor_ids:
+          items:
+            type: string
+          minItems: 1
+          type: array
+      required:
+        - project_id
+        - visitor_ids
+      type: object
+    types.CohortRevenueMetricsResponse:
+      properties:
+        anonymous_customers:
+          type: integer
+        avg_order_value:
+          type: number
+        avg_payments_per_customer:
+          type: number
+        avg_revenue_per_customer:
+          type: number
+        avg_revenue_per_visitor:
+          type: number
+        avg_time_to_first_purchase_hours:
+          type: number
+        conversion_rate:
+          type: number
+        currency:
+          type: string
+        identified_customers:
+          type: integer
+        median_time_to_first_purchase_hours:
+          type: number
+        paying_customers:
+          type: integer
+        total_customers:
+          type: integer
+        total_payments:
+          type: integer
+        total_revenue:
+          type: integer
+        total_visitors:
+          type: integer
+        visitor_conversion_rate:
+          type: number
+      type: object
+    types.ConversionMetricsResponse:
+      properties:
+        avg_purchases_per_customer:
+          type: number
+        avg_time_to_first_purchase_hours:
+          type: number
+        conversion_rate:
+          type: number
+        customer_lifetime_value:
+          type: number
+        median_time_to_first_purchase_hours:
+          type: number
+        paying_customers:
+          type: integer
+        repeat_purchase_rate:
+          type: number
+        total_visitors:
+          type: integer
+      type: object
+    types.CreatePaymentProviderRequest:
+      properties:
+        api_key:
+          example: sk_test_xxxxx
+          minLength: 10
+          type: string
+        project_id:
+          example: 550e8400-e29b-41d4-a716-446655440000
+          type: string
+        provider_type:
+          allOf:
+            - $ref: '#/components/schemas/models.ProviderType'
+          enum:
+            - stripe
+            - paddle
+            - paypal
+            - lemon_squeezy
+            - square
+          example: stripe
+        webhook_secret:
+          example: whsec_xxxxx
+          minLength: 10
+          type: string
+      required:
+        - api_key
+        - project_id
+        - provider_type
+        - webhook_secret
+      type: object
+    types.CreateProjectRequest:
+      properties:
+        allow_localhost:
+          example: false
+          type: boolean
+        name:
+          example: My Awesome Project
+          type: string
+        website_url:
+          example: 'https://example.com'
+          type: string
+      required:
+        - name
+        - website_url
+      type: object
+    types.CustomerProfileResponse:
+      properties:
+        avg_order_value:
+          type: integer
+        currency:
+          type: string
+        email:
+          type: string
+        external_id:
+          type: string
+        first_payment_date:
+          type: string
+        first_traffic_origin:
+          type: string
+        first_utm_campaign:
+          type: string
+        first_utm_medium:
+          type: string
+        first_utm_source:
+          type: string
+        last_payment_date:
+          type: string
+        name:
+          type: string
+        payment_count:
+          type: integer
+        payments:
+          items:
+            $ref: '#/components/schemas/types.Payment'
+          type: array
+        revenue_over_time:
+          items:
+            $ref: '#/components/schemas/types.RevenueOverTimeDataPoint'
+          type: array
+        total_revenue:
+          type: integer
+        user_id:
+          type: string
+        visitor_id:
+          type: string
+      type: object
+    types.DashboardResponse:
+      properties:
+        avg_order_value:
+          type: number
+        avg_revenue_per_customer:
+          type: number
+        avg_revenue_per_identified_customer:
+          type: number
+        avg_revenue_per_session:
+          type: number
+        conversion_rate:
+          type: number
+        currency:
+          type: string
+        identified_customer_revenue:
+          type: integer
+        identified_customers:
+          type: integer
+        paying_customers:
+          type: integer
+        total_payments:
+          type: integer
+        total_revenue:
+          type: integer
+      type: object
+    types.EventFilterOptionsResponse:
+      properties:
+        event_names:
+          items:
+            type: string
+          type: array
+        pages:
+          items:
+            type: string
+          type: array
+        traffic_origins:
+          items:
+            type: string
+          type: array
+      type: object
+    types.EventsOverTimeDataPoint:
+      properties:
+        event_count:
+          type: integer
+        timestamp:
+          type: string
+      type: object
+    types.ListPaymentProvidersResponse:
+      properties:
+        providers:
+          items:
+            $ref: '#/components/schemas/types.PaymentProviderResponse'
+          type: array
+        total:
+          example: 3
+          type: integer
+      type: object
+    types.LoginRequest:
+      properties:
+        password:
+          type: string
+        username:
+          type: string
+      required:
+        - password
+        - username
+      type: object
+    types.LoginResponse:
+      properties:
+        org_id:
+          type: string
+        token:
+          type: string
+      type: object
+    types.ManualIdentifyRequest:
+      properties:
+        additional_properties:
+          additionalProperties: true
+          type: object
+        email:
+          type: string
+        external_id:
+          type: string
+        name:
+          type: string
+        phone:
+          type: string
+        project_id:
+          type: string
+        user_id:
+          type: string
+        visitor_id:
+          type: string
+      required:
+        - project_id
+        - visitor_id
+      type: object
+    types.ManualIdentifyResponse:
+      properties:
+        message:
+          type: string
+        success:
+          type: boolean
+        visitor_id:
+          type: string
+      type: object
+    types.OriginAttributionDataPoint:
+      properties:
+        avg_revenue_per_customer:
+          type: number
+        conversion_rate:
+          type: number
+        currency:
+          type: string
+        origin:
+          type: string
+        paying_customers:
+          type: integer
+        payment_count:
+          type: integer
+        revenue_percentage:
+          type: number
+        total_revenue:
+          type: integer
+        unique_visitors:
+          type: integer
+      type: object
+    types.Payment:
+      properties:
+        amount:
+          type: integer
+        currency:
+          type: string
+        payment_id:
+          type: string
+        payment_timestamp:
+          type: string
+        product_name:
+          type: string
+        provider_type:
+          type: string
+        status:
+          type: string
+      type: object
+    types.PaymentProviderResponse:
+      properties:
+        created_at:
+          example: '2024-01-15T10:30:00Z'
+          type: string
+        id:
+          example: 550e8400-e29b-41d4-a716-446655440000
+          type: string
+        is_active:
+          example: true
+          type: boolean
+        last_synced_at:
+          example: '2024-01-15T10:30:00Z'
+          type: string
+        organization_id:
+          example: 770e8400-e29b-41d4-a716-446655440002
+          type: string
+        project_id:
+          example: 660e8400-e29b-41d4-a716-446655440001
+          type: string
+        provider_type:
+          allOf:
+            - $ref: '#/components/schemas/models.ProviderType'
+          example: stripe
+        updated_at:
+          example: '2024-01-15T10:30:00Z'
+          type: string
+      type: object
+    types.ProviderField:
+      properties:
+        help_text:
+          example: Your Stripe secret key
+          type: string
+        label:
+          example: API Key
+          type: string
+        name:
+          example: api_key
+          type: string
+        placeholder:
+          example: sk_live_xxxxx
+          type: string
+        required:
+          example: true
+          type: boolean
+        type:
+          example: password
+          type: string
+      type: object
+    types.ProviderInstructionsResponse:
+      properties:
+        connection_method:
+          example: oauth
+          type: string
+        fields:
+          items:
+            $ref: '#/components/schemas/types.ProviderField'
+          type: array
+        instructions:
+          example: Click the button below to connect your Stripe account
+          type: string
+        oauth_url:
+          example: 'https://connect.stripe.com/oauth/authorize?...'
+          type: string
+        provider_type:
+          allOf:
+            - $ref: '#/components/schemas/models.ProviderType'
+          example: stripe
+      type: object
+    types.RecentEvent:
+      properties:
+        browser_name:
+          type: string
+        click_element_category:
+          type: string
+        click_element_selector:
+          type: string
+        click_element_tag:
+          type: string
+        click_element_text:
+          type: string
+        click_element_type:
+          type: string
+        click_position_x:
+          type: number
+        click_position_y:
+          type: number
+        click_screen_height:
+          type: integer
+        click_screen_width:
+          type: integer
+        client_timestamp_utc:
+          type: string
+        device_type:
+          type: string
+        event_name:
+          type: string
+        external_id:
+          type: string
+        is_cta_click:
+          type: boolean
+        is_download_link:
+          type: boolean
+        is_external_link:
+          type: boolean
+        link_destination:
+          type: string
+        location_city:
+          type: string
+        location_country_iso:
+          type: string
+        location_latitude:
+          type: number
+        location_longitude:
+          type: number
+        page_path:
+          type: string
+        page_url:
+          type: string
+        referrer_domain:
+          type: string
+        referrer_url:
+          type: string
+        user_id:
+          type: string
+        visitor_id:
+          type: string
+      type: object
+    types.RecentEventsResponse:
+      properties:
+        events:
+          items:
+            $ref: '#/components/schemas/types.RecentEvent'
+          type: array
+        limit:
+          type: integer
+        offset:
+          type: integer
+        total:
+          type: integer
+      type: object
+    types.RevenueOverTimeDataPoint:
+      properties:
+        payment_count:
+          type: integer
+        timestamp:
+          type: string
+        total_revenue:
+          type: integer
+      type: object
+    types.StripeConnectCallbackResponse:
+      properties:
+        backfill_status:
+          example: started
+          type: string
+        message:
+          example: Successfully connected Stripe account
+          type: string
+        provider:
+          $ref: '#/components/schemas/types.PaymentProviderResponse'
+        success:
+          example: true
+          type: boolean
+      type: object
+    types.TimeRange:
+      enum:
+        - last_hour
+        - today
+        - last_7_days
+        - last_30_days
+        - last_90_days
+      type: string
+      x-enum-varnames:
+        - TimeRangeLastHour
+        - TimeRangeToday
+        - TimeRangeLast7Days
+        - TimeRangeLast30Days
+        - TimeRangeLast90Days
+    types.TimelineDataPoint:
+      properties:
+        currency:
+          type: string
+        payment_count:
+          type: integer
+        timestamp:
+          type: string
+        total_revenue:
+          type: integer
+      type: object
+    types.TimelineResponse:
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/types.TimelineDataPoint'
+          type: array
+      type: object
+    types.TopCustomer:
+      properties:
+        avg_order_value:
+          type: number
+        currency:
+          type: string
+        customer_id:
+          type: string
+        email:
+          type: string
+        external_id:
+          type: string
+        first_payment_date:
+          type: string
+        first_traffic_origin:
+          type: string
+        last_payment_date:
+          type: string
+        location_country_iso:
+          type: string
+        name:
+          type: string
+        payment_count:
+          type: integer
+        total_revenue:
+          type: integer
+        user_id:
+          type: string
+        visitor_id:
+          type: string
+        visitor_ids:
+          items:
+            type: string
+          type: array
+      type: object
+    types.TopCustomersResponse:
+      properties:
+        customers:
+          items:
+            $ref: '#/components/schemas/types.TopCustomer'
+          type: array
+        total:
+          type: integer
+      type: object
+    types.TopVisitor:
+      properties:
+        browser_name:
+          type: string
+        currency:
+          type: string
+        device_type:
+          type: string
+        distinct_payments:
+          type: integer
+        email:
+          type: string
+        event_count:
+          type: integer
+        external_id:
+          type: string
+        first_payment_date:
+          type: string
+        first_seen:
+          type: string
+        is_grouped:
+          type: boolean
+        last_seen:
+          type: string
+        location_city:
+          type: string
+        location_country_iso:
+          type: string
+        name:
+          type: string
+        time_to_first_purchase_seconds:
+          type: number
+        total_revenue:
+          type: number
+        user_id:
+          type: string
+        visitor_ids:
+          items:
+            type: string
+          type: array
+      type: object
+    types.TopVisitorsResponse:
+      properties:
+        total:
+          type: integer
+        visitors:
+          items:
+            $ref: '#/components/schemas/types.TopVisitor'
+          type: array
+      type: object
+    types.UTMAttributionDataPoint:
+      properties:
+        avg_revenue_per_customer:
+          type: number
+        conversion_rate:
+          type: number
+        currency:
+          type: string
+        paying_customers:
+          type: integer
+        payment_count:
+          type: integer
+        revenue_percentage:
+          type: number
+        total_revenue:
+          type: integer
+        unique_visitors:
+          type: integer
+        utm_value:
+          type: string
+      type: object
+    types.UpdatePaymentProviderRequest:
+      properties:
+        api_key:
+          example: sk_test_xxxxx
+          minLength: 10
+          type: string
+        is_active:
+          example: true
+          type: boolean
+        webhook_secret:
+          example: whsec_xxxxx
+          minLength: 10
+          type: string
+      type: object
+    types.UpdateProjectRequest:
+      properties:
+        allow_localhost:
+          example: true
+          type: boolean
+        name:
+          example: Updated Project Name
+          type: string
+        website_url:
+          example: 'https://updated-example.com'
+          type: string
+      type: object
+    types.VisitorDataPoint:
+      properties:
+        desktop:
+          type: integer
+        mobile:
+          type: integer
+        timestamp:
+          type: string
+        unknown:
+          type: integer
+      type: object
+    types.VisitorEvent:
+      properties:
+        browser_name:
+          type: string
+        click_element_category:
+          type: string
+        click_element_selector:
+          type: string
+        click_element_tag:
+          type: string
+        click_element_text:
+          type: string
+        click_element_type:
+          type: string
+        click_position_x:
+          type: number
+        click_position_y:
+          type: number
+        click_screen_height:
+          type: integer
+        click_screen_width:
+          type: integer
+        client_timestamp_utc:
+          type: string
+        device_type:
+          type: string
+        event_name:
+          type: string
+        is_cta_click:
+          type: boolean
+        is_download_link:
+          type: boolean
+        is_external_link:
+          type: boolean
+        link_destination:
+          type: string
+        page_path:
+          type: string
+        page_url:
+          type: string
+        referrer_url:
+          type: string
+      type: object
+    types.VisitorProfileResponse:
+      properties:
+        custom_traits:
+          additionalProperties: true
+          type: object
+        email:
+          type: string
+        events:
+          items:
+            $ref: '#/components/schemas/types.VisitorEvent'
+          type: array
+        events_over_time:
+          items:
+            $ref: '#/components/schemas/types.EventsOverTimeDataPoint'
+          type: array
+        external_id:
+          type: string
+        first_identified_at:
+          type: string
+        first_referrer_url:
+          type: string
+        first_seen:
+          type: string
+        first_traffic_origin:
+          type: string
+        is_identified:
+          type: boolean
+        last_identified_at:
+          type: string
+        last_seen:
+          type: string
+        location_city:
+          type: string
+        location_country_iso:
+          type: string
+        name:
+          type: string
+        phone:
+          type: string
+        total_events:
+          type: integer
+        user_id:
+          type: string
+        visitor_id:
+          type: string
+      type: object
+    types.VisitorsByDeviceResponse:
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/types.VisitorDataPoint'
+          type: array
+      type: object
+  securitySchemes:
+    ApiKeyAuth:
+      in: header
+      name: Authorization
+      type: apiKey
+externalDocs:
+  description: Zori API Documentation
+  url: 'https://docs.zorihq.com'
+

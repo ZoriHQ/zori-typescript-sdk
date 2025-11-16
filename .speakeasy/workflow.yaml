@@ -1,0 +1,19 @@
+workflowVersion: 1.0.0
+speakeasyVersion: latest
+sources:
+    ZoriHQ-OAS:
+        inputs:
+            - location: registry.speakeasyapi.dev/zorihq/dev/zori@latest
+        output: .speakeasy/out.openapi.yaml
+        registry:
+            location: registry.speakeasyapi.dev/zorihq/dev/zori-hq-oas
+targets:
+    zori-hq:
+        target: typescript
+        source: ZoriHQ-OAS
+        codeSamples:
+            registry:
+                location: registry.speakeasyapi.dev/zorihq/dev/zori-hq-oas-typescript-code-samples
+            labelOverride:
+                fixedValue: Typescript (SDK)
+            blocking: false
